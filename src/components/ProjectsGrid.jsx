@@ -63,11 +63,12 @@ const PROJECTS = [
     desc: "A graded sneaker and streetwear store: pre-order catalog, cart, guest checkout, GCash receipts and a staff counter for orders, proofs, stock and reports.",
     tags: ["PHP", "MySQL", "React", "Three.js"],
     logos: ["/icons/php.svg", "/icons/mysql.svg", "/icons/react.svg"],
+    demo: "https://trey-kicks.vercel.app",
     shot: "/images/shot-trey.jpg",
     story: {
       problem: "A reseller was taking pre-orders through messages: stock counts lived in a notebook, payment proofs in a chat, and every order had to be retyped before packing.",
       approach: "I built the shop and the counter together: a graded catalog with search and filters, a cart and guest checkout, GCash and cash payment paths, printable receipts, and a staff area for orders, proofs, stock, products and reports.",
-      proof: "Built on PHP 8 and MySQL, with 137 passing tests and a 30-page prototype PDF.",
+      proof: "Built on PHP 8 and MySQL, with 137 passing tests and a 30-page prototype PDF. The live link is a static preview of the catalog and its pages; cart, checkout and the counter run on the PHP app.",
     },
   },
   {
