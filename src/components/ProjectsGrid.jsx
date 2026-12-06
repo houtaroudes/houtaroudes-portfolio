@@ -12,13 +12,13 @@ import DailyDrivers from "./DailyDrivers";
    above the card: the long version of the work opens in a drawer instead of
    crowding the grid.
 
-   Random Web Dev is the flagship and St. Joseph Village is the second
-   highlight: both span the full row and carry a real screenshot, the way
-   the template's wide cards carry their media. PixelPodWeb is the third
-   highlight: another two column screenshot card. PixCodes is the fourth:
-   the two of them are the same size, on purpose. Motion Website is the
-   fifth and Flipbook Portfolio the sixth, the other matched pair, with
-   screenshots and their own build stories.
+   Random Web Dev is the flagship, and St. Joseph Village and Trey KICKs are
+   the second and third highlights: all three span the full row and carry a
+   real screenshot, the way the template's wide cards carry their media.
+   PixelPodWeb is the fourth and PixCodes the fifth: both two column
+   screenshot cards, the same size on purpose, so they pair on one row.
+   Motion Website is the sixth and Flipbook Portfolio the seventh, the other
+   matched pair, with screenshots and their own build stories.
 */
 const PROJECTS = [
   {
@@ -53,6 +53,21 @@ const PROJECTS = [
       problem: "Subdivision landing pages are static galleries: rows of photos that give no feel for the place or the actual math of buying a lot.",
       approach: "I made the village itself the page: a generated 3D scene in Three.js that you fly through on scroll, a clickable 68-lot site plan, and a financing calculator with real Pag-IBIG vs bank numbers.",
       proof: "Public repo on GitHub, deployed live on Vercel",
+    },
+  },
+  {
+    id: "trey-kicks",
+    wide: true,
+    kicker: "Commerce build",
+    title: "Trey KICKs",
+    desc: "A graded sneaker and streetwear store: pre-order catalog, cart, guest checkout, GCash receipts and a staff counter for orders, proofs, stock and reports.",
+    tags: ["PHP", "MySQL", "React", "Three.js"],
+    logos: ["/icons/php.svg", "/icons/mysql.svg", "/icons/react.svg"],
+    shot: "/images/shot-trey.jpg",
+    story: {
+      problem: "A reseller was taking pre-orders through messages: stock counts lived in a notebook, payment proofs in a chat, and every order had to be retyped before packing.",
+      approach: "I built the shop and the counter together: a graded catalog with search and filters, a cart and guest checkout, GCash and cash payment paths, printable receipts, and a staff area for orders, proofs, stock, products and reports.",
+      proof: "Built on PHP 8 and MySQL, with 137 passing tests and a 30-page prototype PDF.",
     },
   },
   {
@@ -155,14 +170,6 @@ const PROJECTS = [
     tags: ["HTML", "CSS", "JS"],
     logos: ["/icons/html5.svg", "/icons/css3.svg", "/icons/javascript.svg"],
     code: "https://github.com/houtaroudes/houtarou-cafe",
-  },
-  {
-    id: "trey-kicks",
-    kicker: "Full Stack build",
-    title: "Trey KICKs",
-    desc: "A graded sneakers and apparel e-commerce store: pre-order catalog, cart, checkout, receipts and a status page, with a Three.js stockroom corridor as the landing.",
-    tags: ["PHP", "MySQL", "React", "Three.js"],
-    logos: ["/icons/php.svg", "/icons/mysql.svg", "/icons/react.svg"],
   },
   {
     id: "more",
@@ -288,9 +295,23 @@ function ProjectCard({ project, onStory }) {
   /* A project with neither a live site nor a public repo still earns a card,
      but not a link: an <a> with no href is a control that does nothing. */
   const CardTag = href ? "a" : "div";
+  const cardSpan = project.wide
+    ? " prj-card--wide"
+    : project.flag && !project.story
+      ? " prj-card--flag"
+      : project.hl
+        ? " prj-card--hl"
+        : "";
+  const wrapSpan = project.wide
+    ? " prj-cardwrap--wide"
+    : project.flag
+      ? " prj-cardwrap--flag"
+      : project.hl
+        ? " prj-cardwrap--hl"
+        : "";
   const card = (
     <CardTag
-      className={`prj-card${href ? "" : " prj-card--static"}${project.flag && !project.story ? " prj-card--flag" : project.hl ? " prj-card--hl" : ""}`}
+      className={`prj-card${href ? "" : " prj-card--static"}${cardSpan}`}
       {...(href ? { href, target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       <span className="prj-card-head">
@@ -320,7 +341,7 @@ function ProjectCard({ project, onStory }) {
   );
   if (!project.story) return card;
   return (
-    <div className={`prj-cardwrap${project.flag ? " prj-cardwrap--flag" : project.hl ? " prj-cardwrap--hl" : ""}`}>
+    <div className={`prj-cardwrap${wrapSpan}`}>
       <button
         type="button"
         className="prj-story-btn"

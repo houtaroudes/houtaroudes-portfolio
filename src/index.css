@@ -542,9 +542,9 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
   white-space:nowrap;pointer-events:none;
 }
 
-/* Four column grid on purpose: the two two-wide highlight cards fill one row
-   on their own, and every plain card that follows starts on the next row, so
-   the highlights never half-share a row with the cards behind them. */
+/* Four column grid on purpose: a full row highlight takes the whole row on
+   its own, and the two-wide highlights pair up on the row after it, so no
+   highlight ever half-shares a row with a plain card. */
 .prj-grid{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .prj-card{
   position:relative;display:flex;flex-direction:column;gap:14px;
@@ -558,8 +558,8 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
    the card shape but does not lift, warm its edge or take a pointer. */
 .prj-card--static,.prj-card--static:hover{transform:none;border-color:var(--border);box-shadow:var(--shadow-card);cursor:default}
 .prj-card--static:hover .prj-mark{background:var(--ink);opacity:.85}
-.prj-card--flag{grid-column:1/-1;flex-direction:row;align-items:center;gap:26px}
-/* The two highlight cards share one grid row, and the grid already stretches
+.prj-card--flag,.prj-card--wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:26px}
+/* The paired highlight cards share one grid row, and the grid already stretches
    both to the row height; making the shot fill the space left over after the
    head is what makes their bottoms meet: the shot is the absorber, cropped
    from the top by object-fit so neither card's text dictates the row. */
@@ -590,7 +590,7 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
   transition:border-color .25s,color .25s,transform .25s var(--ease-out);
 }
 .prj-card:hover .prj-arrow{border-color:var(--orange);color:var(--orange);transform:translate(2px,-2px)}
-.prj-card--flag .prj-shot{flex:1.15;max-width:46%}
+.prj-card--flag .prj-shot,.prj-card--wide .prj-shot{flex:1.15;max-width:46%}
 .prj-shot{
   flex:1.05;min-width:0;border-radius:14px;overflow:hidden;
   border:1px solid var(--border);background:var(--bg-card);
@@ -607,9 +607,9 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
    the card itself when there is no story (keeps one DOM shape per card type). */
 .prj-cardwrap{position:relative;display:flex;flex-direction:column}
 .prj-cardwrap .prj-card{flex:1}
-.prj-cardwrap--flag{grid-column:1/-1}
-.prj-cardwrap--flag .prj-card{flex-direction:row;align-items:center;gap:26px}
-.prj-cardwrap--flag .prj-shot{flex:1.15;max-width:46%}
+.prj-cardwrap--flag,.prj-cardwrap--wide{grid-column:1/-1}
+.prj-cardwrap--flag .prj-card,.prj-cardwrap--wide .prj-card{flex-direction:row;align-items:center;gap:26px}
+.prj-cardwrap--flag .prj-shot,.prj-cardwrap--wide .prj-shot{flex:1.15;max-width:46%}
 /* A highlight that carries a story button is wrapped, and the wrapper is the
    grid child - so the two column span has to sit on the wrapper too. With it
    only on the card inside, the pair fell back to one column each and the
@@ -682,8 +682,8 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
   .prj-grid{grid-template-columns:1fr}
   /* The mid-size highlight becomes a plain full-width column card on phones. */
   .prj-card--hl,.prj-cardwrap--hl{grid-column:auto}
-  .prj-card--flag,.prj-cardwrap--flag .prj-card{flex-direction:column;align-items:stretch}
-  .prj-card--flag .prj-shot,.prj-cardwrap--flag .prj-shot{max-width:none}
+  .prj-card--flag,.prj-card--wide,.prj-cardwrap--flag .prj-card,.prj-cardwrap--wide .prj-card{flex-direction:column;align-items:stretch}
+  .prj-card--flag .prj-shot,.prj-card--wide .prj-shot,.prj-cardwrap--flag .prj-shot,.prj-cardwrap--wide .prj-shot{max-width:none}
   .story-panel{padding:52px 22px 24px}
   .prj-panel{padding:24px 12px 12px}
   .prj-hint{font-size:0.6rem;padding:5px 10px}
