@@ -12,6 +12,7 @@ import githubIcon from "react-useanimations/lib/github";
 import facebookIcon from "react-useanimations/lib/facebook";
 import menuIcon from "react-useanimations/lib/menu";
 import checkmarkIcon from "react-useanimations/lib/checkmark";
+import arrowUpRightIcon from "react-useanimations/lib/arrowUpRight";
 // Decorative background - code-split so the shader stays out of the main bundle.
 const ContourBackground = lazy(() => import("./components/ContourBackground"));
 import ProjectsGrid, { PROJECT_COUNT } from "./components/ProjectsGrid";
@@ -208,6 +209,16 @@ function Sidebar({ active, onNavigate, open, dark, onToggleTheme }) {
             {n.label}
           </a>
         ))}
+        <a
+          href="https://www.stackinfolio.dev/houtarou-des"
+          className="sidebar-link"
+          target="_blank"
+          rel="noopener"
+          onClick={onNavigate}
+        >
+          <span className="sidebar-link-icon"><UseAnimations animation={arrowUpRightIcon} size={22} /></span>
+          Open stackinfolio
+        </a>
       </nav>
       <div className="sidebar-copyright">
         <p>© {new Date().getFullYear()} Bryan Sacueza</p>
