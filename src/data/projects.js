@@ -147,6 +147,7 @@ export const PROJECTS = [
     tags: ["React", "Vite", "tRPC", "MySQL", "Tailwind"],
     logos: ["/icons/react.svg", "/icons/vite.svg", "/icons/tailwindcss.svg", "/icons/mysql.svg"],
     demo: "https://modern-fil-homes.vercel.app",
+    shot: "/images/shot-mfh.png",
   },
   {
     id: "mediqueue",
