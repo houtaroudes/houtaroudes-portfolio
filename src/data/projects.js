@@ -87,7 +87,7 @@ export const PROJECTS = [
     hl: true,
     kicker: "Playable build",
     title: "PixCodes",
-    desc: "A browser game about writing CSS: a rendered target, sixteen levels, and checks that grade your code against it in a sandboxed frame.",
+    desc: "A browser game about writing CSS: a rendered target, fifteen levels, and checks that grade your code against it in a sandboxed frame.",
     tags: ["React", "Vite", "CSS", "Codemirror"],
     logos: ["/icons/react.svg", "/icons/vite.svg", "/icons/css3.svg"],
     demo: "https://pixcodes.vercel.app",
@@ -95,7 +95,7 @@ export const PROJECTS = [
     shot: "/images/shot-pixcodes.png",
     story: {
       problem: "Learning CSS from docs gives you properties but not a feel for how they render, and existing practice tools grade multiple-choice answers rather than real code.",
-      approach: "I built a browser game: you write actual CSS against a rendered target, sixteen levels ramp from flexbox to sticky navs, and a sandboxed frame grades your code pixel by pixel.",
+      approach: "I built a browser game: you write actual CSS against a rendered target, fifteen levels ramp from flexbox to sticky navs, and a sandboxed frame grades your code pixel by pixel.",
       proof: "Public repo on GitHub, deployed live on Vercel",
     },
   },
