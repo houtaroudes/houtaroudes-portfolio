@@ -1,5 +1,5 @@
 /* ===== My projects, in the template's bento language =====
-   A glass panel holding raised cards: monochrome stack marks, an orange
+   A glass panel holding raised cards: brand-coloured stack marks, an orange
    kicker, the title, one line of what it is, the stack tags and an arrow.
    Each card is an <a> straight to the live build (or its source when there
    is nothing deployed). Every highlight card carries a story button parked

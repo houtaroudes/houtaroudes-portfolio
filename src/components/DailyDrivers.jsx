@@ -1,18 +1,20 @@
 import { useMemo } from "react";
 import { DAILY_DRIVERS } from "../data/dailyDrivers.js";
+import { ICON_BRANDS } from "../data/iconBrands.js";
 
 /* One tool. Single-colour marks go through a CSS mask so a black glyph can
    be painted with its brand colour; multi-colour marks stay an <img>. */
 function Driver({ tool }) {
-  if (tool.color) {
+  const brand = ICON_BRANDS[tool.icon];
+  if (brand?.color) {
     return (
       <span className="dd-item">
         <span
           className="dd-mark"
           style={{
             "--icon-url": `url('${tool.icon}')`,
-            "--brand-color": tool.color,
-            "--brand-color-dark": tool.darkColor ?? tool.color,
+            "--brand-color": brand.color,
+            "--brand-color-dark": brand.darkColor ?? brand.color,
           }}
         />
         <span className="dd-label">{tool.name}</span>

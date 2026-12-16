@@ -4,6 +4,7 @@ import arrowUpRightIcon from "react-useanimations/lib/arrowUpRight";
 import githubIcon from "react-useanimations/lib/github";
 import DailyDrivers from "./DailyDrivers";
 import { PROJECTS } from "../data/projects";
+import { ICON_BRANDS } from "../data/iconBrands.js";
 
 
 export { PROJECT_COUNT };
@@ -19,9 +20,23 @@ const PROJECT_COUNT = PROJECTS.filter((p) => p.id !== "more").length;
 function Marks({ logos }) {
   return (
     <span className="prj-marks" aria-hidden="true">
-      {logos.map((src) => (
-        <span key={src} className="prj-mark" style={{ "--logo-mask": `url('${src}')` }} />
-      ))}
+      {logos.map((src) => {
+        const brand = ICON_BRANDS[src];
+        if (!brand?.color) {
+          return <img key={src} className="prj-mark-img" src={src} alt="" width={22} height={22} loading="lazy" decoding="async" />;
+        }
+        return (
+          <span
+            key={src}
+            className="prj-mark"
+            style={{
+              "--icon-url": `url('${src}')`,
+              "--brand-color": brand.color,
+              "--brand-color-dark": brand.darkColor ?? brand.color,
+            }}
+          />
+        );
+      })}
     </span>
   );
 }

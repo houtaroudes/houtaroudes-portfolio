@@ -557,7 +557,6 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
 /* A card with no live site and no public repo is a record, not a link: it keeps
    the card shape but does not lift, warm its edge or take a pointer. */
 .prj-card--static,.prj-card--static:hover{transform:none;border-color:var(--border);box-shadow:var(--shadow-card);cursor:default}
-.prj-card--static:hover .prj-mark{background:var(--ink);opacity:.85}
 .prj-card--flag,.prj-card--wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:26px}
 /* The paired highlight cards share one grid row, and the grid already stretches
    both to the row height; making the shot fill the space left over after the
@@ -569,16 +568,16 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
 .prj-card--hl .prj-shot img{height:100%;object-fit:cover;object-position:center top}
 .prj-card-head{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
 
-/* Stack marks share one ink (masked, not <img>) so near-black brand files
-   stay legible in dark mode. */
-.prj-marks{display:flex;gap:6px;margin-bottom:2px}
-.prj-mark{
-  width:22px;height:22px;flex:none;background:var(--ink);opacity:.85;
-  -webkit-mask:var(--logo-mask) center/contain no-repeat;
-  mask:var(--logo-mask) center/contain no-repeat;
-  transition:background .25s,opacity .25s;
+/* Brand-coloured icon marks are shared by the project cards and Daily
+   Drivers: one mask-and-tint rule, with each context setting the size. */
+.prj-mark,.dd-mark{
+  flex:none;background:var(--brand-color);
+  -webkit-mask:var(--icon-url) center/contain no-repeat;
+  mask:var(--icon-url) center/contain no-repeat;
 }
-.prj-card:hover .prj-mark{background:var(--orange);opacity:1}
+[data-theme="dark"] .prj-mark,[data-theme="dark"] .dd-mark{background:var(--brand-color-dark)}
+.prj-marks{display:flex;gap:6px;margin-bottom:2px}
+.prj-mark,.prj-mark-img{width:22px;height:22px;flex:none}
 .prj-kicker{font-size:0.62rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange)}
 .prj-title{font-family:var(--font-display);font-size:1.05rem;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
 .prj-desc{font-size:0.83rem;line-height:1.6;color:var(--muted)}
@@ -748,12 +747,7 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
   background:var(--bg-card);border:1px solid var(--border);
   box-shadow:var(--shadow-card);
 }
-.dd-mark{
-  width:20px;height:20px;flex:none;background:var(--brand-color);
-  -webkit-mask:var(--icon-url) center/contain no-repeat;
-  mask:var(--icon-url) center/contain no-repeat;
-}
-[data-theme="dark"] .dd-mark{background:var(--brand-color-dark)}
+.dd-mark{width:20px;height:20px}
 .dd-img{width:20px;height:20px;flex:none}
 .dd-label{font-family:var(--font-display);font-weight:600;font-size:0.85rem;color:var(--ink);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.dd-track{animation:none}}
