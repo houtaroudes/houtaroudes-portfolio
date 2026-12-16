@@ -565,7 +565,7 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
    from the top by object-fit so neither card's text dictates the row. */
 .prj-card--hl{grid-column:span 2}
 .prj-card--hl .prj-card-head{flex:0 0 auto}
-.prj-card--hl .prj-shot{flex:1;min-height:0}
+.prj-card--hl .prj-shot{flex:1;min-height:0;aspect-ratio:auto}
 .prj-card--hl .prj-shot img{height:100%;object-fit:cover;object-position:center top}
 .prj-card-head{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
 
@@ -591,13 +591,19 @@ footer{border-top:1px solid var(--border);padding:34px var(--container-x);text-a
 }
 .prj-card:hover .prj-arrow{border-color:var(--orange);color:var(--orange);transform:translate(2px,-2px)}
 .prj-card--flag .prj-shot,.prj-card--wide .prj-shot{flex:1.15;max-width:46%}
+/* The shot frames itself at 16:9 instead of taking leftover card height.
+   In a column card, flex-grow stretched the frame past the image whenever a
+   neighbour in the row had a taller head, which left a blank strip under the
+   screenshot. With the ratio on the frame and the image filling it, two cards
+   in one row show the same frame height and the row no longer stretches one
+   frame to match another card's copy. */
 .prj-shot{
-  flex:1.05;min-width:0;border-radius:14px;overflow:hidden;
+  flex:none;min-width:0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
   border:1px solid var(--border);background:var(--bg-card);
   box-shadow:0 18px 44px -18px rgba(11,30,63,0.35);
 }
 .prj-shot img{
-  display:block;width:100%;height:auto;aspect-ratio:16/9;
+  display:block;width:100%;height:100%;
   object-fit:cover;object-position:top center;
   transition:transform .4s var(--ease-out);
 }
