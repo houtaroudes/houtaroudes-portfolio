@@ -2,13 +2,16 @@ import { useEffect, useMemo, useState } from "react";
 import UseAnimations from "react-useanimations";
 import githubIcon from "react-useanimations/lib/github";
 
-// The upstream API caches and GitHub's own graph lags, so asking more often
-// than this only produces identical answers. Overridable for tests.
-const REFRESH_MS = 15 * 60 * 1000;
+// The server endpoint reads GitHub's contribution page directly, because the
+// public contribution APIs cache their answers for an hour or more. Overridable
+// for tests.
+const REFRESH_MS = 30 * 1000;
 
-// Returning to the tab refreshes right away, but not more often than this, so
-// flicking between windows cannot turn into one request per alt-tab.
-const MIN_REFRESH_GAP_MS = 30 * 1000;
+// Returning to the tab or window refreshes right away, but not more often than
+// this, so flicking between windows cannot turn into one request per alt-tab.
+const MIN_REFRESH_GAP_MS = 5 * 1000;
+
+const FALLBACK_API = "https://github-contributions-api.jogruber.de/v4";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -33,12 +36,27 @@ export default function GitHubHeatmap({ username = "houtaroudes", year, refreshM
     let gotData = false;
     let lastLoadAt = 0;
 
+    async function fetchContributions() {
+      try {
+        const res = await fetch(`/api/contributions?username=${encodeURIComponent(username)}&t=${Date.now()}`, { cache: "no-store" });
+        const type = res.headers.get("content-type") || "";
+        if (!res.ok || !type.includes("application/json")) throw new Error("live contributions API error");
+        const json = await res.json();
+        if (!Array.isArray(json?.contributions) || !json.contributions.length) throw new Error("live contributions API returned no days");
+        return json;
+      } catch {
+        // Local Vite dev has no serverless route, and a GitHub page change can
+        // break the parser. The older API still keeps the chart populated.
+        const res = await fetch(`${FALLBACK_API}/${encodeURIComponent(username)}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("contributions API error");
+        return res.json();
+      }
+    }
+
     async function load() {
       lastLoadAt = Date.now();
       try {
-        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}`);
-        if (!res.ok) throw new Error("contributions API error");
-        const json = await res.json();
+        const json = await fetchContributions();
         if (cancelled) return;
         gotData = true;
         setData(json);
@@ -68,9 +86,13 @@ export default function GitHubHeatmap({ username = "houtaroudes", year, refreshM
     // page is visible. Coming back into view refreshes straight away rather
     // than waiting out whatever is left of the interval, but only once the data
     // is genuinely getting old, so flicking between windows stays cheap.
+    function refreshIfStale() {
+      if (document.visibilityState === "visible" && Date.now() - lastLoadAt > MIN_REFRESH_GAP_MS) load();
+    }
+
     function onVisibilityChange() {
       if (document.visibilityState === "visible") {
-        if (Date.now() - lastLoadAt > MIN_REFRESH_GAP_MS) load();
+        refreshIfStale();
         startTimer();
       } else {
         stopTimer();
@@ -80,11 +102,13 @@ export default function GitHubHeatmap({ username = "houtaroudes", year, refreshM
     load();
     if (document.visibilityState === "visible") startTimer();
     document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("focus", refreshIfStale);
 
     return () => {
       cancelled = true;
       stopTimer();
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("focus", refreshIfStale);
     };
   }, [username, refreshMs, year]);
 
