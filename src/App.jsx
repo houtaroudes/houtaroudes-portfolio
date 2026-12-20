@@ -292,6 +292,7 @@ function ScrollToTop() {
 export default function PortfolioV2() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [formSent, setFormSent] = useState(false);
+  const [formError, setFormError] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === "undefined") return false;
     const saved = localStorage.getItem("theme-v2");
@@ -484,14 +485,18 @@ export default function PortfolioV2() {
             className="contact-form"
             onSubmit={async (e) => {
               e.preventDefault();
-              const data = new FormData(e.target);
+              const data = new FormData(e.currentTarget);
+              setFormError(false);
               try {
-                await fetch("https://formspree.io/f/xzdnjdbd", {
+                const res = await fetch("https://formspree.io/f/xzdnjdbd", {
                   method: "POST", body: data,
                   headers: { Accept: "application/json" },
                 });
+                if (!res.ok) throw new Error(`Formspree answered ${res.status}`);
                 setFormSent(true);
-              } catch { e.target.submit(); }
+              } catch {
+                setFormError(true);
+              }
             }}
           >
             {!formSent ? (
@@ -502,6 +507,12 @@ export default function PortfolioV2() {
                 <input type="hidden" name="_subject" value="New portfolio message!" />
                 <input type="text" name="_gotcha" style={{ display: "none" }} />
                 <button type="submit" className="btn btn-primary">Send Message</button>
+                {formError && (
+                  <p role="alert" style={{ margin: 0, fontSize: "0.85rem", lineHeight: 1.5, color: "var(--ink)" }}>
+                    Your message did not send. Please try again, or email{" "}
+                    <a href="mailto:houtaroudes@gmail.com" style={{ color: "var(--ink)", fontWeight: 600 }}>houtaroudes@gmail.com</a>.
+                  </p>
+                )}
               </>
             ) : (
               <motion.div
